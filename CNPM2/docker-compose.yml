@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  mongo:
+    image: mongo:6
+    container_name: nutrition-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/db:/data/db
+
+  backend:
+    build: ./backend
+    command: bash run.sh
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
